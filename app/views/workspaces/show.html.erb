@@ -1,0 +1,157 @@
+<% content_for(:title) { "#{@workspace.name} — Valoric" } %>
+
+<div data-controller="collaboration"
+     data-collaboration-workspace-value="<%= @workspace.name %>"
+     data-collaboration-target-value="<%= @workspace.target %>"
+     data-collaboration-capacity-value="<%= @workspace.max_capacity %>"
+     data-collaboration-token-value=""
+     data-collaboration-seq-value="<%= @workspace.operations.maximum(:seq) || 0 %>"
+     data-collaboration-home-page-id-value="<%= @workspace.home_page&.dig('id') %>">
+
+  <header class="valoric-topbar">
+    <%= link_to dashboard_path, class: "valoric-topbar__brand" do %>
+      Valoric <span class="text-dim">B2B</span>
+    <% end %>
+    <div class="valoric-topbar__actions">
+      <div class="valoric-conn" data-collaboration-target="connection">
+        <span class="valoric-conn__dot"></span>
+        <span data-collaboration-target="connectionLabel">connecting…</span>
+      </div>
+      <span class="text-faint valoric-mono" style="font-size:11px;"><%= @workspace.name %></span>
+      <%= link_to "Dashboard", dashboard_path, class: "valoric-btn valoric-btn--sm" %>
+    </div>
+  </header>
+
+  <div class="valoric-editor">
+    <!-- Canvas: page tabs + live preview -->
+    <div class="valoric-canvas" data-collaboration-target="canvas">
+      <!-- Page Tabs -->
+      <div class="valoric-page-tabs" data-collaboration-target="pageTabs">
+        <% @workspace.pages_list.each do |page| %>
+          <button class="valoric-page-tab <%= 'valoric-page-tab--active' if page == @workspace.home_page %>"
+                  data-page-id="<%= page['id'] %>"
+                  data-action="click->collaboration#switchPage">
+            <%= page['title'] %>
+          </button>
+        <% end %>
+        <button class="valoric-page-tab valoric-page-tab--add" data-action="click->collaboration#addPage">+</button>
+      </div>
+
+      <div class="valoric-canvas__toolbar">
+        <span class="text-faint valoric-mono" style="font-size:11px;">Preview</span>
+        <span class="text-faint valoric-mono" style="font-size:11px;" data-collaboration-target="blockCount">
+          <%= @workspace.blocks_list.length %> blocks
+        </span>
+      </div>
+      <div class="valoric-canvas__preview" data-collaboration-target="preview">
+        <% @workspace.home_page&.dig('blocks')&.each do |block| %>
+          <%= render "workspaces/blocks/preview/#{block['type']}", block: block %>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Sidebar: block editor -->
+    <aside class="valoric-sidebar">
+      <!-- Block Palette -->
+      <div class="valoric-sidebar__section">
+        <h3 class="valoric-sidebar__title">Add Block</h3>
+        <div class="valoric-block-palette">
+          <% Workspace::BLOCK_TYPES.each do |type| %>
+            <button class="valoric-block-palette__item"
+                    data-action="click->collaboration#addBlock"
+                    data-block-type="<%= type %>">
+              <span class="valoric-block-palette__icon"><%= block_icon(type) %></span>
+              <span class="valoric-block-palette__label"><%= type.capitalize %></span>
+            </button>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Block List -->
+      <div class="valoric-sidebar__section" style="flex:1; overflow-y:auto;">
+        <h3 class="valoric-sidebar__title">Blocks</h3>
+        <div class="valoric-block-list" data-collaboration-target="blockList">
+          <% @workspace.home_page&.dig('blocks')&.each do |block| %>
+            <div class="valoric-block-editor" data-block-id="<%= block['id'] %>" data-block-type="<%= block['type'] %>">
+              <div class="valoric-block-editor__header">
+                <span class="valoric-block-editor__handle">⋮⋮</span>
+                <span class="valoric-block-editor__type"><%= block['type'].capitalize %></span>
+                <div class="valoric-block-editor__actions">
+                  <button data-action="click->collaboration#moveUp" title="Move up">↑</button>
+                  <button data-action="click->collaboration#moveDown" title="Move down">↓</button>
+                  <button data-action="click->collaboration#removeBlock" title="Remove">×</button>
+                </div>
+              </div>
+              <div class="valoric-block-editor__fields">
+                <%= render "workspaces/blocks/fields/#{block['type']}", block: block %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- SEO Meta -->
+      <div class="valoric-sidebar__section">
+        <h3 class="valoric-sidebar__title">SEO</h3>
+        <div class="valoric-field">
+          <label class="valoric-label">Meta Title</label>
+          <input type="text" class="valoric-input" value="<%= @workspace.meta_title %>"
+                 data-collaboration-meta="meta_title" data-action="input->collaboration#onMetaChange">
+        </div>
+        <div class="valoric-field">
+          <label class="valoric-label">Meta Description</label>
+          <textarea class="valoric-textarea" rows="2" data-collaboration-meta="meta_description"
+                    data-action="input->collaboration#onMetaChange"><%= @workspace.meta_description %></textarea>
+        </div>
+      </div>
+
+      <!-- Publishing -->
+      <div class="valoric-sidebar__section">
+        <h3 class="valoric-sidebar__title">Publishing</h3>
+        <div class="flex-row" style="flex-direction:column; align-items:stretch;">
+          <% if @workspace.published? %>
+            <span class="valoric-notice valoric-notice--success" style="margin-bottom:8px; text-align:center;">
+              ✓ Published
+            </span>
+            <a href="<%= site_path(@workspace.name) %>" target="_blank" class="valoric-btn valoric-btn--sm">View Live Site</a>
+            <%= button_to "Unpublish", unpublish_workspace_path(@workspace.name), method: :delete,
+                class: "valoric-btn valoric-btn--sm valoric-btn--danger",
+                data: { turbo: false } %>
+          <% else %>
+            <span class="text-faint valoric-mono" style="font-size:11px; margin-bottom:8px;">Not published</span>
+            <%= button_to "Publish Site", publish_workspace_path(@workspace.name), method: :post,
+                class: "valoric-btn valoric-btn--sm valoric-btn--primary",
+                data: { turbo: false } %>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Target & Exports -->
+      <div class="valoric-sidebar__section">
+        <h3 class="valoric-sidebar__title">Target</h3>
+        <div class="valoric-targets" data-collaboration-target="targetSwitcher">
+          <button class="valoric-target <%= 'valoric-target--active' if @workspace.target == 'js' %>"
+                  data-action="click->collaboration#onTargetChange" data-target="js">northstar.js</button>
+          <button class="valoric-target <%= 'valoric-target--active' if @workspace.target == 'css' %>"
+                  data-action="click->collaboration#onTargetChange" data-target="css">northstar.css</button>
+        </div>
+      </div>
+
+      <div class="valoric-sidebar__section">
+        <h3 class="valoric-sidebar__title">Export</h3>
+        <div class="flex-row" style="flex-direction:column; align-items:stretch;">
+          <a href="<%= export_workspace_path(@workspace.name, target: 'js') %>" class="valoric-btn valoric-btn--sm">↓ northstar.js</a>
+          <a href="<%= export_workspace_path(@workspace.name, target: 'css') %>" class="valoric-btn valoric-btn--sm">↓ northstar.css</a>
+          <a href="<%= replay_workspace_path(@workspace.name) %>" class="valoric-btn valoric-btn--sm">↓ replay.jsonl</a>
+        </div>
+      </div>
+
+      <div class="valoric-sidebar__section">
+        <h3 class="valoric-sidebar__title">Danger</h3>
+        <%= button_to "Delete Workspace", workspace_path(@workspace.name), method: :delete,
+            class: "valoric-btn valoric-btn--sm valoric-btn--danger",
+            data: { turbo: false, confirm: "Delete '#{@workspace.name}'? This cannot be undone." } %>
+      </div>
+    </aside>
+  </div>
+</div>

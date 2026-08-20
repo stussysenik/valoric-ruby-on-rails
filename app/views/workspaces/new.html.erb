@@ -1,0 +1,48 @@
+<% content_for(:title) { "New Workspace — Valoric" } %>
+
+<header class="valoric-topbar">
+  <%= link_to dashboard_path, class: "valoric-topbar__brand" do %>
+    Valoric <span class="text-dim">B2B</span>
+  <% end %>
+  <div class="valoric-topbar__actions">
+    <%= link_to "Back to Dashboard", dashboard_path, class: "valoric-btn valoric-btn--sm" %>
+  </div>
+</header>
+
+<main class="valoric-main" style="overflow-y:auto; align-items:center; justify-content:center;">
+  <div class="valoric-auth" style="max-width:480px;">
+    <div class="valoric-auth__card" style="width:100%;">
+      <h1 class="valoric-auth__title" style="font-size:22px;">Create a new workspace</h1>
+      <p class="valoric-auth__subtitle">Each workspace is a real-time collaborative document.</p>
+
+      <%= form_with model: @workspace, url: workspaces_path, class: "valoric-auth__form" do |f| %>
+        <% if @workspace.errors.any? %>
+          <div class="valoric-notice valoric-notice--error">
+            <% @workspace.errors.full_messages.each do |msg| %>
+              <div><%= msg %></div>
+            <% end %>
+          </div>
+        <% end %>
+
+        <div class="valoric-field">
+          <label class="valoric-label">Workspace Name</label>
+          <%= f.text_field :name, class: "valoric-input valoric-input--lg", placeholder: "my-app", autocomplete: "off", required: true, pattern: "[a-zA-Z0-9_-]+", title: "letters, numbers, dash, underscore" %>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="valoric-field">
+            <label class="valoric-label">Auth Token (optional)</label>
+            <%= f.password_field :token, class: "valoric-input", placeholder: "leave blank for open access", autocomplete: "off" %>
+          </div>
+          <div class="valoric-field">
+            <label class="valoric-label">Max Seats</label>
+            <%= f.number_field :max_capacity, class: "valoric-input", value: 1000, min: 1, max: 1000 %>
+          </div>
+        </div>
+
+        <div class="flex-row" style="justify-content:flex-end; margin-top:8px;">
+          <%= f.submit "Create Workspace", class: "valoric-btn valoric-btn--primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</main>

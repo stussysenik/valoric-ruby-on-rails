@@ -1,0 +1,5 @@
+<div class="valoric-field">
+  <label class="valoric-label">Height (px)</label>
+  <input type="number" class="valoric-input" value="<%= block.dig('content', 'height') || 48 %>"
+         min="8" max="400" data-field="height" data-action="input->collaboration#onBlockFieldChange">
+</div>

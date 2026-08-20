@@ -1,0 +1,57 @@
+<% content_for(:title) { "Dashboard — Valoric" } %>
+
+<header class="valoric-topbar">
+  <%= link_to dashboard_path, class: "valoric-topbar__brand" do %>
+    Valoric <span class="text-dim">B2B</span>
+  <% end %>
+  <div class="valoric-topbar__actions">
+    <span class="text-faint valoric-mono" style="font-size:11px;"><%= current_user.name %></span>
+    <span class="text-faint valoric-mono" style="font-size:11px;"><%= current_user.email %></span>
+    <%= link_to "Sign out", logout_path, data: { turbo_method: :delete }, class: "valoric-btn valoric-btn--sm" %>
+  </div>
+</header>
+
+<main class="valoric-main" style="overflow-y:auto;">
+  <div class="valoric-dashboard">
+    <div class="valoric-dashboard__header">
+      <div>
+        <h1 class="valoric-dashboard__title"><%= greeting %>, <%= current_user.name.split.first %></h1>
+        <p class="valoric-dashboard__subtitle">Your collaborative workspaces. Create, edit, and ship together.</p>
+      </div>
+      <%= link_to "+ New Workspace", new_workspace_path, class: "valoric-btn valoric-btn--primary" %>
+    </div>
+
+    <% if @workspaces.any? %>
+      <div class="valoric-dashboard__grid">
+        <% @workspaces.each do |ws| %>
+          <div class="valoric-workspace-card">
+            <div class="valoric-workspace-card__header">
+              <span class="valoric-workspace-card__target valoric-workspace-card__target--<%= ws.target %>"><%= ws.target %></span>
+              <span class="valoric-mono text-faint" style="font-size:10px;"><%= ws.operations.count %> ops</span>
+            </div>
+            <h3 class="valoric-workspace-card__name"><%= link_to ws.name, workspace_path(ws.name) %></h3>
+            <p class="valoric-workspace-card__preview"><%= ws.headline %></p>
+            <div class="valoric-workspace-card__footer">
+              <span class="text-faint valoric-mono" style="font-size:10px;">
+                Updated <%= time_ago_in_words(ws.updated_at) %> ago
+              </span>
+              <div class="valoric-workspace-card__actions">
+                <%= link_to "Open", workspace_path(ws.name), class: "valoric-btn valoric-btn--sm" %>
+                <%= button_to "Delete", workspace_path(ws.name), method: :delete,
+                    class: "valoric-btn valoric-btn--sm valoric-btn--danger",
+                    data: { turbo: false, confirm: "Delete '#{ws.name}'?" } %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="valoric-empty valoric-empty--dashboard">
+        <div class="valoric-empty__icon">📄</div>
+        <h2>No workspaces yet</h2>
+        <p>Create your first collaborative workspace to start building.</p>
+        <%= link_to "Create Workspace", new_workspace_path, class: "valoric-btn valoric-btn--primary" %>
+      </div>
+    <% end %>
+  </div>
+</main>

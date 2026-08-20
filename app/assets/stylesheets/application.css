@@ -1,0 +1,416 @@
+/* Valoric B2B — Ruby on Rails */
+/* Token-resolved dark shell. No hex literals outside the token seam. */
+
+:root {
+  --color-bg: #0E0E10;
+  --color-surface: #17171C;
+  --color-surface-2: #1F1F26;
+  --color-border: #2C2C35;
+  --color-border-strong: #3A3A45;
+  --color-text: #EDEDF0;
+  --color-text-dim: #9A9AA6;
+  --color-text-faint: #63636E;
+  --color-accent: #5C7CFF;
+  --color-accent-hover: #7192FF;
+  --color-accent-pressed: #4665E0;
+  --color-danger: #FF5C5C;
+  --radius-control: 2px;
+  --radius-card: 4px;
+  --radius-panel: 6px;
+  --radius-dialog: 8px;
+  --radius-pill: 999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.valoric-shell { display: flex; flex-direction: column; min-height: 100vh; }
+
+.valoric-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; height: 48px; background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border); flex-shrink: 0;
+}
+.valoric-topbar__brand {
+  font-size: 15px; font-weight: 600; color: var(--color-text);
+  text-decoration: none; letter-spacing: -0.01em;
+}
+.valoric-topbar__actions { display: flex; gap: 8px; align-items: center; }
+.valoric-main { flex: 1; display: flex; overflow: hidden; }
+
+.valoric-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 6px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+  background: var(--color-surface-2); color: var(--color-text); font-size: 12px;
+  font-weight: 500; cursor: pointer; text-decoration: none; line-height: 1.4;
+}
+.valoric-btn:hover { background: var(--color-border); border-color: var(--color-border-strong); }
+.valoric-btn:active { background: var(--color-border-strong); }
+.valoric-btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.valoric-btn--primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.valoric-btn--primary:active { background: var(--color-accent-pressed); border-color: var(--color-accent-pressed); }
+.valoric-btn--danger { background: transparent; border-color: var(--color-danger); color: var(--color-danger); }
+.valoric-btn--danger:hover { background: var(--color-danger); color: #fff; }
+.valoric-btn--sm { padding: 3px 10px; font-size: 11px; }
+.valoric-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.valoric-input, .valoric-textarea {
+  width: 100%; padding: 6px 10px; border: 1px solid var(--color-border);
+  border-radius: var(--radius-control); background: var(--color-bg); color: var(--color-text);
+  font-size: 13px; font-family: inherit;
+}
+.valoric-input:focus, .valoric-textarea:focus {
+  outline: none; border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(92, 124, 255, 0.15);
+}
+.valoric-textarea { resize: vertical; min-height: 60px; font-family: "SF Mono", "Fira Code", monospace; font-size: 12px; }
+.valoric-input--lg { padding: 10px 14px; font-size: 15px; }
+
+.valoric-label {
+  display: block; font-size: 11px; font-weight: 500; color: var(--color-text-dim);
+  margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.valoric-field { margin-bottom: 12px; }
+
+.valoric-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); padding: 16px;
+}
+
+.valoric-index { max-width: 720px; margin: 0 auto; padding: 40px 16px; }
+.valoric-index__title { font-size: 28px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.02em; }
+.valoric-index__subtitle { color: var(--color-text-dim); margin: 0 0 32px; font-size: 13px; }
+
+.valoric-workspace-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.valoric-workspace-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+.valoric-workspace-item:hover { border-color: var(--color-border-strong); }
+.valoric-workspace-item__name { font-weight: 500; color: var(--color-text); text-decoration: none; }
+.valoric-workspace-item__name:hover { color: var(--color-accent); }
+.valoric-workspace-item__meta { color: var(--color-text-faint); font-size: 11px; }
+.valoric-workspace-item__actions { display: flex; gap: 6px; }
+
+/* .valoric-editor and .valoric-canvas redefined in block editor section below */
+
+.valoric-sidebar {
+  background: var(--color-surface); border-left: 1px solid var(--color-border);
+  display: flex; flex-direction: column; overflow-y: auto;
+}
+.valoric-sidebar__section { padding: 16px; border-bottom: 1px solid var(--color-border); }
+.valoric-sidebar__title {
+  font-size: 11px; font-weight: 600; color: var(--color-text-dim);
+  text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 10px;
+}
+
+.valoric-presence { display: flex; flex-direction: column; gap: 6px; }
+.valoric-presence__user { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.valoric-presence__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); flex-shrink: 0; }
+.valoric-presence__count { font-size: 11px; color: var(--color-text-faint); margin-top: 4px; }
+
+.valoric-ops {
+  font-family: "SF Mono", "Fira Code", monospace; font-size: 11px;
+  max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px;
+}
+.valoric-op { display: flex; gap: 8px; color: var(--color-text-dim); }
+.valoric-op__seq { color: var(--color-text-faint); min-width: 28px; }
+.valoric-op__kind { color: var(--color-accent); }
+.valoric-op__actor { color: var(--color-text-faint); }
+
+.valoric-targets { display: flex; gap: 8px; }
+.valoric-target {
+  flex: 1; text-align: center; padding: 8px; border: 1px solid var(--color-border);
+  border-radius: var(--radius-control); cursor: pointer; font-size: 12px;
+  font-weight: 500; background: transparent; color: var(--color-text-dim);
+}
+.valoric-target:hover { border-color: var(--color-border-strong); color: var(--color-text); }
+.valoric-target--active { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+.valoric-conn { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--color-text-faint); }
+.valoric-conn__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-text-faint); }
+.valoric-conn--connected .valoric-conn__dot { background: var(--color-accent); }
+.valoric-conn--error .valoric-conn__dot { background: var(--color-danger); }
+
+.valoric-notice { padding: 8px 12px; border-radius: var(--radius-control); font-size: 12px; margin-bottom: 16px; }
+.valoric-notice--success { background: rgba(92, 124, 255, 0.1); border: 1px solid var(--color-accent); color: var(--color-accent); }
+.valoric-notice--error { background: rgba(255, 92, 92, 0.1); border: 1px solid var(--color-danger); color: var(--color-danger); }
+
+.valoric-empty { text-align: center; padding: 60px 16px; color: var(--color-text-faint); }
+.valoric-mono { font-family: "SF Mono", "Fira Code", monospace; }
+.text-dim { color: var(--color-text-dim); }
+.text-faint { color: var(--color-text-faint); }
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+.flex-row { display: flex; gap: 8px; align-items: center; }
+
+/* --- Buttons --- */
+.valoric-btn--lg { padding: 10px 22px; font-size: 14px; }
+.valoric-btn--full { width: 100%; }
+
+.valoric-link { color: var(--color-accent); text-decoration: none; }
+.valoric-link:hover { text-decoration: underline; }
+
+/* --- Landing --- */
+.valoric-landing { min-height: 100vh; display: flex; flex-direction: column; }
+.valoric-landing__nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px; height: 56px; border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface); flex-shrink: 0;
+}
+.valoric-landing__brand {
+  font-size: 16px; font-weight: 600; color: var(--color-text);
+  text-decoration: none; letter-spacing: -0.01em;
+}
+.valoric-landing__nav-actions { display: flex; gap: 8px; }
+
+.valoric-landing__hero {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 80px 32px; text-align: center;
+}
+.valoric-landing__hero-inner { max-width: 600px; }
+.valoric-landing__badge {
+  display: inline-block; padding: 4px 12px; border-radius: var(--radius-pill);
+  background: rgba(92, 124, 255, 0.1); border: 1px solid var(--color-accent);
+  color: var(--color-accent); font-size: 11px; font-weight: 500; margin-bottom: 20px;
+}
+.valoric-landing__title {
+  font-size: 42px; font-weight: 700; line-height: 1.1; margin: 0 0 16px;
+  letter-spacing: -0.03em;
+}
+.valoric-landing__subtitle {
+  font-size: 16px; color: var(--color-text-dim); margin: 0 0 32px; line-height: 1.6;
+}
+.valoric-landing__cta { display: flex; gap: 12px; justify-content: center; }
+
+.valoric-landing__features {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  max-width: 960px; margin: 0 auto; padding: 0 32px 60px;
+}
+.valoric-landing__feature {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); padding: 20px; text-align: left;
+}
+.valoric-landing__feature-icon { font-size: 24px; margin-bottom: 8px; }
+.valoric-landing__feature h3 { font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+.valoric-landing__feature p { font-size: 12px; color: var(--color-text-dim); margin: 0; line-height: 1.5; }
+
+.valoric-landing__footer {
+  text-align: center; padding: 24px 32px; border-top: 1px solid var(--color-border);
+}
+
+/* --- Auth --- */
+.valoric-auth {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 40px 16px;
+}
+.valoric-auth__card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel); padding: 32px; width: 100%; max-width: 400px;
+}
+.valoric-auth__brand {
+  font-size: 16px; font-weight: 600; margin-bottom: 24px;
+}
+.valoric-auth__brand a { color: var(--color-text); text-decoration: none; }
+.valoric-auth__title { font-size: 22px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.02em; }
+.valoric-auth__subtitle { font-size: 13px; color: var(--color-text-dim); margin: 0 0 24px; }
+.valoric-auth__form { margin-bottom: 16px; }
+.valoric-auth__footer { text-align: center; font-size: 12px; color: var(--color-text-faint); }
+
+/* --- Dashboard --- */
+.valoric-dashboard { max-width: 1080px; margin: 0 auto; padding: 40px 24px; width: 100%; }
+.valoric-dashboard__header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 32px;
+}
+.valoric-dashboard__title { font-size: 24px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.02em; }
+.valoric-dashboard__subtitle { color: var(--color-text-dim); margin: 0; font-size: 13px; }
+
+.valoric-dashboard__grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.valoric-workspace-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); padding: 16px; display: flex; flex-direction: column;
+  gap: 8px; transition: border-color 0.15s;
+}
+.valoric-workspace-card:hover { border-color: var(--color-border-strong); }
+.valoric-workspace-card__header {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.valoric-workspace-card__target {
+  font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-pill);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.valoric-workspace-card__target--js { background: rgba(92, 124, 255, 0.15); color: var(--color-accent); }
+.valoric-workspace-card__target--css { background: rgba(255, 92, 92, 0.15); color: var(--color-danger); }
+.valoric-workspace-card__name { font-size: 15px; font-weight: 600; margin: 0; }
+.valoric-workspace-card__name a { color: var(--color-text); text-decoration: none; }
+.valoric-workspace-card__name a:hover { color: var(--color-accent); }
+.valoric-workspace-card__preview { font-size: 12px; color: var(--color-text-dim); margin: 0; }
+.valoric-workspace-card__footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: auto; padding-top: 8px; border-top: 1px solid var(--color-border);
+}
+.valoric-workspace-card__actions { display: flex; gap: 4px; }
+
+.valoric-empty--dashboard { padding: 80px 16px; }
+.valoric-empty__icon { font-size: 36px; margin-bottom: 12px; }
+.valoric-empty--dashboard h2 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+.valoric-empty--dashboard p { color: var(--color-text-dim); margin: 0 0 16px; }
+
+/* --- Block Editor --- */
+.valoric-editor {
+  display: grid; grid-template-columns: 1fr 320px; gap: 0;
+  height: calc(100vh - 48px); overflow: hidden;
+}
+.valoric-canvas {
+  display: flex; flex-direction: column; overflow-y: auto;
+  background: var(--color-bg);
+}
+.valoric-canvas__toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 16px; border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface); position: sticky; top: 0; z-index: 10;
+}
+.valoric-canvas__preview {
+  flex: 1; padding: 0; min-height: 400px;
+}
+
+/* Page tabs */
+.valoric-page-tabs {
+  display: flex; gap: 0; border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface); padding: 0 8px; overflow-x: auto;
+}
+.valoric-page-tab {
+  padding: 8px 16px; border: none; background: transparent;
+  color: var(--color-text-dim); cursor: pointer; font-size: 12px;
+  font-weight: 500; border-bottom: 2px solid transparent;
+  white-space: nowrap; transition: all 0.15s;
+}
+.valoric-page-tab:hover { color: var(--color-text); background: var(--color-surface-2); }
+.valoric-page-tab--active { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+.valoric-page-tab--add {
+  color: var(--color-text-faint); font-size: 16px; padding: 8px 12px;
+}
+.valoric-page-tab--add:hover { color: var(--color-accent); }
+
+/* Block preview styles */
+.vsn-block { position: relative; }
+.vsn-hero {
+  padding: 80px 40px; text-align: center;
+  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-2) 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+.vsn-hero__title { font-size: 36px; font-weight: 700; margin: 0 0 12px; letter-spacing: -0.02em; }
+.vsn-hero__subtitle { font-size: 16px; color: var(--color-text-dim); margin: 0 0 24px; }
+.vsn-hero__cta {
+  display: inline-block; padding: 10px 24px; background: var(--color-accent);
+  color: #fff; text-decoration: none; border-radius: var(--radius-pill);
+  font-weight: 600; font-size: 14px;
+}
+.vsn-text { padding: 40px; max-width: 720px; margin: 0 auto; }
+.vsn-text p { font-size: 15px; line-height: 1.7; margin: 0; color: var(--color-text); }
+.vsn-features { padding: 48px 40px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.vsn-features__title { font-size: 24px; font-weight: 700; margin: 0 0 24px; text-align: center; }
+.vsn-feature { max-width: 600px; margin: 0 auto 20px; }
+.vsn-feature h3 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+.vsn-feature p { font-size: 13px; color: var(--color-text-dim); margin: 0; }
+.vsn-cta {
+  padding: 60px 40px; text-align: center;
+  background: var(--color-accent); color: #fff;
+}
+.vsn-cta h2 { font-size: 28px; font-weight: 700; margin: 0 0 16px; }
+.vsn-cta__btn {
+  display: inline-block; padding: 12px 28px; background: #fff;
+  color: var(--color-accent); text-decoration: none;
+  border-radius: var(--radius-pill); font-weight: 600; font-size: 14px;
+}
+.vsn-image { padding: 0; text-align: center; }
+.vsn-image__img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.vsn-image__placeholder {
+  padding: 60px 40px; background: var(--color-surface);
+  border: 2px dashed var(--color-border); color: var(--color-text-faint);
+  border-radius: var(--radius-card); font-size: 14px;
+}
+.vsn-spacer { background: transparent; border-bottom: 1px dashed var(--color-border); }
+
+/* Block palette */
+.valoric-block-palette {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+}
+.valoric-block-palette__item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 10px 4px; border: 1px solid var(--color-border);
+  border-radius: var(--radius-control); background: transparent;
+  color: var(--color-text-dim); cursor: pointer; font-size: 11px;
+  transition: all 0.15s;
+}
+.valoric-block-palette__item:hover {
+  border-color: var(--color-accent); color: var(--color-accent);
+  background: rgba(92, 124, 255, 0.05);
+}
+.valoric-block-palette__icon { font-size: 18px; }
+.valoric-block-palette__label { font-weight: 500; }
+
+/* Block editor list */
+.valoric-block-list {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.valoric-block-editor {
+  background: var(--color-bg); border: 1px solid var(--color-border);
+  border-radius: var(--radius-control); overflow: hidden;
+}
+.valoric-block-editor__header {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 8px; background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+}
+.valoric-block-editor__handle {
+  color: var(--color-text-faint); font-size: 10px; cursor: grab;
+  user-select: none;
+}
+.valoric-block-editor__type {
+  flex: 1; font-size: 11px; font-weight: 600; color: var(--color-text-dim);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.valoric-block-editor__actions { display: flex; gap: 2px; }
+.valoric-block-editor__actions button {
+  width: 22px; height: 22px; border: none; background: transparent;
+  color: var(--color-text-faint); cursor: pointer; border-radius: 2px;
+  font-size: 12px; display: flex; align-items: center; justify-content: center;
+}
+.valoric-block-editor__actions button:hover {
+  background: var(--color-border); color: var(--color-text);
+}
+.valoric-block-editor__actions button:last-child:hover {
+  background: var(--color-danger); color: #fff;
+}
+.valoric-block-editor__fields {
+  padding: 10px;
+}
+.valoric-block-editor__fields .valoric-field { margin-bottom: 8px; }
+.valoric-block-editor__fields .valoric-field:last-child { margin-bottom: 0; }
+.valoric-block-editor__fields .valoric-label {
+  font-size: 10px; margin-bottom: 2px;
+}
+.valoric-block-editor__fields .valoric-input,
+.valoric-block-editor__fields .valoric-textarea {
+  padding: 4px 8px; font-size: 12px;
+}
+.valoric-block-editor__fields .valoric-textarea {
+  min-height: 40px; font-size: 11px;
+}

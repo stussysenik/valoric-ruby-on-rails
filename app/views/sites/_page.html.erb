@@ -1,0 +1,29 @@
+<div class="vsn-site">
+  <% (page&.dig("blocks") || []).each do |block| %>
+    <% c = block["content"] || {} %>
+    <% case block["type"] %>
+    <% when "hero" %>
+      <section class="vsn-hero">
+        <h1 class="vsn-hero__title"><%= c["headline"] %></h1>
+        <p class="vsn-hero__subtitle"><%= c["subheadline"] %></p>
+        <a href="<%= c["cta_url"] %>" class="vsn-hero__cta"><%= c["cta_text"] %></a>
+      </section>
+    <% when "text" %>
+      <section class="vsn-text"><p><%= c["text"] %></p></section>
+    <% when "features" %>
+      <section class="vsn-features">
+        <% if c["title"].present? %><h2 class="vsn-features__title"><%= c["title"] %></h2><% end %>
+        <% (c["items"] || []).each do |item| %>
+          <div class="vsn-feature"><h3><%= item["title"] %></h3><p><%= item["description"] %></p></div>
+        <% end %>
+      </section>
+    <% when "cta" %>
+      <section class="vsn-cta">
+        <h2><%= c["headline"] %></h2>
+        <a href="<%= c["button_url"] %>" class="vsn-cta__btn"><%= c["button_text"] %></a>
+      </section>
+    <% when "spacer" %>
+      <div class="vsn-spacer" style="height:<%= c["height"] || 48 %>px;"></div>
+    <% end %>
+  <% end %>
+</div>

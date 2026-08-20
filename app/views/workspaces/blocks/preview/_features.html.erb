@@ -1,0 +1,13 @@
+<div class="vsn-block vsn-block--features" data-block-id="<%= block['id'] %>">
+  <div class="vsn-features">
+    <% if block.dig('content', 'title').present? %>
+      <h2 class="vsn-features__title"><%= block.dig('content', 'title') %></h2>
+    <% end %>
+    <% (block.dig('content', 'items') || []).each do |item| %>
+      <div class="vsn-feature">
+        <h3><%= item['title'] %></h3>
+        <p><%= item['description'] %></p>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<% content_for(:title) { "Sign in — Valoric" } %>
+
+<div class="valoric-auth">
+  <div class="valoric-auth__card">
+    <div class="valoric-auth__brand">
+      <%= link_to root_path do %>Valoric <span class="text-dim">B2B</span><% end %>
+    </div>
+    <h1 class="valoric-auth__title">Welcome back</h1>
+    <p class="valoric-auth__subtitle">Sign in to your account to continue.</p>
+
+    <%= form_with url: login_path, class: "valoric-auth__form" do |f| %>
+      <% if flash[:alert] %>
+        <div class="valoric-notice valoric-notice--error"><%= flash[:alert] %></div>
+      <% end %>
+
+      <div class="valoric-field">
+        <label class="valoric-label">Email</label>
+        <%= f.email_field :email, class: "valoric-input", placeholder: "jane@company.com", autocomplete: "email", required: true, autofocus: true %>
+      </div>
+      <div class="valoric-field">
+        <label class="valoric-label">Password</label>
+        <%= f.password_field :password, class: "valoric-input", placeholder: "your password", autocomplete: "current-password", required: true %>
+      </div>
+
+      <%= f.submit "Sign In", class: "valoric-btn valoric-btn--primary valoric-btn--full" %>
+    <% end %>
+
+    <p class="valoric-auth__footer">
+      Don't have an account? <%= link_to "Sign up", signup_path, class: "valoric-link" %>
+    </p>
+  </div>
+</div>

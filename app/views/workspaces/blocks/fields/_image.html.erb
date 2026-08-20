@@ -1,0 +1,12 @@
+<div class="valoric-field">
+  <label class="valoric-label">Image URL</label>
+  <input type="url" class="valoric-input" value="<%= block.dig('content', 'url') %>"
+         data-field="url" data-action="input->collaboration#onBlockFieldChange"
+         placeholder="https://example.com/image.jpg">
+</div>
+<div class="valoric-field">
+  <label class="valoric-label">Alt Text</label>
+  <input type="text" class="valoric-input" value="<%= block.dig('content', 'alt') %>"
+         data-field="alt" data-action="input->collaboration#onBlockFieldChange"
+         placeholder="Describe the image">
+</div>

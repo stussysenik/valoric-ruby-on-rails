@@ -1,0 +1,9 @@
+<div class="vsn-block vsn-block--image" data-block-id="<%= block['id'] %>">
+  <div class="vsn-image">
+    <% if block.dig('content', 'url').present? %>
+      <img src="<%= block.dig('content', 'url') %>" alt="<%= block.dig('content', 'alt') %>" class="vsn-image__img">
+    <% else %>
+      <div class="vsn-image__placeholder">No image URL set</div>
+    <% end %>
+  </div>
+</div>

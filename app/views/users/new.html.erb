@@ -1,0 +1,44 @@
+<% content_for(:title) { "Sign up — Valoric" } %>
+
+<div class="valoric-auth">
+  <div class="valoric-auth__card">
+    <div class="valoric-auth__brand">
+      <%= link_to root_path do %>Valoric <span class="text-dim">B2B</span><% end %>
+    </div>
+    <h1 class="valoric-auth__title">Create your account</h1>
+    <p class="valoric-auth__subtitle">Start building collaborative websites today.</p>
+
+    <%= form_with model: @user, url: signup_path, class: "valoric-auth__form" do |f| %>
+      <% if @user.errors.any? %>
+        <div class="valoric-notice valoric-notice--error">
+          <% @user.errors.full_messages.each do |msg| %>
+            <div><%= msg %></div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="valoric-field">
+        <label class="valoric-label">Name</label>
+        <%= f.text_field :name, class: "valoric-input", placeholder: "Jane Smith", autocomplete: "name", required: true, autofocus: true %>
+      </div>
+      <div class="valoric-field">
+        <label class="valoric-label">Email</label>
+        <%= f.email_field :email, class: "valoric-input", placeholder: "jane@company.com", autocomplete: "email", required: true %>
+      </div>
+      <div class="valoric-field">
+        <label class="valoric-label">Password</label>
+        <%= f.password_field :password, class: "valoric-input", placeholder: "at least 8 characters", autocomplete: "new-password", required: true, minlength: 8 %>
+      </div>
+      <div class="valoric-field">
+        <label class="valoric-label">Confirm Password</label>
+        <%= f.password_field :password_confirmation, class: "valoric-input", placeholder: "repeat password", autocomplete: "new-password", required: true %>
+      </div>
+
+      <%= f.submit "Create Account", class: "valoric-btn valoric-btn--primary valoric-btn--full" %>
+    <% end %>
+
+    <p class="valoric-auth__footer">
+      Already have an account? <%= link_to "Sign in", login_path, class: "valoric-link" %>
+    </p>
+  </div>
+</div>

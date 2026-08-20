@@ -1,0 +1,60 @@
+<% content_for(:title) { "Valoric B2B — Workspaces" } %>
+
+<header class="valoric-topbar">
+  <%= link_to root_path, class: "valoric-topbar__brand" do %>
+    Valoric <span class="text-dim">B2B</span>
+  <% end %>
+  <div class="valoric-topbar__actions">
+    <span class="text-faint valoric-mono" style="font-size:11px;">Ruby on Rails</span>
+  </div>
+</header>
+
+<main class="valoric-main" style="overflow-y:auto;">
+  <div class="valoric-index">
+    <h1 class="valoric-index__title">Workspaces</h1>
+    <p class="valoric-index__subtitle">One typed document, three verbs, bounded seats. Each workspace is a real-time collaborative document with a 1,000-seat ceiling.</p>
+
+    <div class="valoric-card mb-16">
+      <%= form_with model: @new_workspace, url: workspaces_path, local: true do |f| %>
+        <div class="valoric-field">
+          <label class="valoric-label">Workspace Name</label>
+          <%= f.text_field :name, class: "valoric-input valoric-input--lg", placeholder: "my-app", autocomplete: "off", required: true, pattern: "[a-zA-Z0-9_-]+", title: "letters, numbers, dash, underscore" %>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+          <div class="valoric-field">
+            <label class="valoric-label">Auth Token (optional)</label>
+            <%= f.password_field :token, class: "valoric-input", placeholder: "leave blank for open access", autocomplete: "off" %>
+          </div>
+          <div class="valoric-field">
+            <label class="valoric-label">Max Seats</label>
+            <%= f.number_field :max_capacity, class: "valoric-input", value: 1000, min: 1, max: 1000 %>
+          </div>
+        </div>
+        <div class="flex-row" style="justify-content:flex-end;">
+          <%= f.submit "Create Workspace", class: "valoric-btn valoric-btn--primary" %>
+        </div>
+      <% end %>
+    </div>
+
+    <% if @workspaces.any? %>
+      <ul class="valoric-workspace-list">
+        <% @workspaces.each do |ws| %>
+          <li class="valoric-workspace-item">
+            <div>
+              <%= link_to ws.name, workspace_path(ws.name), class: "valoric-workspace-item__name" %>
+              <span class="valoric-workspace-item__meta"> · target: <%= ws.target %> · <%= ws.operations.count %> ops</span>
+            </div>
+            <div class="valoric-workspace-item__actions">
+              <%= link_to "Open", workspace_path(ws.name), class: "valoric-btn valoric-btn--sm" %>
+              <%= button_to "Delete", workspace_path(ws.name), method: :delete, class: "valoric-btn valoric-btn--sm valoric-btn--danger", data: { turbo: false, confirm: "Delete '#{ws.name}'?" } %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="valoric-empty">
+        <p>No workspaces yet. Create one above to start.</p>
+      </div>
+    <% end %>
+  </div>
+</main>

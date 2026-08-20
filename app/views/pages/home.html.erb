@@ -1,0 +1,54 @@
+<% content_for(:title) { "Valoric — Build and ship websites" } %>
+
+<div class="valoric-landing">
+  <header class="valoric-landing__nav">
+    <%= link_to root_path, class: "valoric-landing__brand" do %>
+      Valoric <span class="text-dim">B2B</span>
+    <% end %>
+    <div class="valoric-landing__nav-actions">
+      <%= link_to "Sign in", login_path, class: "valoric-btn valoric-btn--sm" %>
+      <%= link_to "Get started", signup_path, class: "valoric-btn valoric-btn--sm valoric-btn--primary" %>
+    </div>
+  </header>
+
+  <section class="valoric-landing__hero">
+    <div class="valoric-landing__hero-inner">
+      <span class="valoric-landing__badge">Real-time collaborative websites</span>
+      <h1 class="valoric-landing__title">Build and ship websites<br>with your team, live.</h1>
+      <p class="valoric-landing__subtitle">
+        Valoric is the collaborative website builder that lets you create, edit, and publish sites together in real time. One typed document, three verbs, bounded seats — exported as production-ready JS or CSS widgets.
+      </p>
+      <div class="valoric-landing__cta">
+        <%= link_to "Start building", signup_path, class: "valoric-btn valoric-btn--primary valoric-btn--lg" %>
+        <%= link_to "Sign in", login_path, class: "valoric-btn valoric-btn--lg" %>
+      </div>
+    </div>
+  </section>
+
+  <section class="valoric-landing__features">
+    <div class="valoric-landing__feature">
+      <div class="valoric-landing__feature-icon">⚡</div>
+      <h3>Real-time collaboration</h3>
+      <p>Edit documents together with your team. Every keystroke synced live via WebSockets with a 1,000-seat ceiling.</p>
+    </div>
+    <div class="valoric-landing__feature">
+      <div class="valoric-landing__feature-icon">📦</div>
+      <h3>Export-ready output</h3>
+      <p>Generate production JS widgets or CSS stylesheets from your workspace. Self-contained, no dependencies.</p>
+    </div>
+    <div class="valoric-landing__feature">
+      <div class="valoric-landing__feature-icon">🔒</div>
+      <h3>Token-gated access</h3>
+      <p>Optional token authentication on every workspace. Open by default, lock it down when you need to.</p>
+    </div>
+    <div class="valoric-landing__feature">
+      <div class="valoric-landing__feature-icon">📜</div>
+      <h3>Append-only log</h3>
+      <p>Every operation is captured in an ordered, replayable log. Full audit trail, full history.</p>
+    </div>
+  </section>
+
+  <footer class="valoric-landing__footer">
+    <span class="valoric-mono text-faint" style="font-size:11px;">Valoric B2B · Ruby on Rails · Built to sell</span>
+  </footer>
+</div>

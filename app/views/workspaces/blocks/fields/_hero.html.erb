@@ -1,0 +1,22 @@
+<div class="valoric-field">
+  <label class="valoric-label">Headline</label>
+  <input type="text" class="valoric-input" value="<%= block.dig('content', 'headline') %>"
+         data-field="headline" data-action="input->collaboration#onBlockFieldChange">
+</div>
+<div class="valoric-field">
+  <label class="valoric-label">Subheadline</label>
+  <input type="text" class="valoric-input" value="<%= block.dig('content', 'subheadline') %>"
+         data-field="subheadline" data-action="input->collaboration#onBlockFieldChange">
+</div>
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+  <div class="valoric-field">
+    <label class="valoric-label">CTA Text</label>
+    <input type="text" class="valoric-input" value="<%= block.dig('content', 'cta_text') %>"
+           data-field="cta_text" data-action="input->collaboration#onBlockFieldChange">
+  </div>
+  <div class="valoric-field">
+    <label class="valoric-label">CTA URL</label>
+    <input type="text" class="valoric-input" value="<%= block.dig('content', 'cta_url') %>"
+           data-field="cta_url" data-action="input->collaboration#onBlockFieldChange">
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<div class="valoric-field">
+  <label class="valoric-label">Section Title</label>
+  <input type="text" class="valoric-input" value="<%= block.dig('content', 'title') %>"
+         data-field="title" data-action="input->collaboration#onBlockFieldChange">
+</div>
+<div class="valoric-field">
+  <label class="valoric-label">Feature 1 Title</label>
+  <input type="text" class="valoric-input" value="<%= block.dig('content', 'items', 0, 'title') %>"
+         data-field="items[0].title" data-action="input->collaboration#onBlockFieldChange">
+</div>
+<div class="valoric-field">
+  <label class="valoric-label">Feature 1 Description</label>
+  <input type="text" class="valoric-input" value="<%= block.dig('content', 'items', 0, 'description') %>"
+         data-field="items[0].description" data-action="input->collaboration#onBlockFieldChange">
+</div>
+<div class="valoric-field">
+  <label class="valoric-label">Feature 2 Title</label>
+  <input type="text" class="valoric-input" value="<%= block.dig('content', 'items', 1, 'title') %>"
+         data-field="items[1].title" data-action="input->collaboration#onBlockFieldChange">
+</div>
+<div class="valoric-field">
+  <label class="valoric-label">Feature 2 Description</label>
+  <input type="text" class="valoric-input" value="<%= block.dig('content', 'items', 1, 'description') %>"
+         data-field="items[1].description" data-action="input->collaboration#onBlockFieldChange">
+</div>
